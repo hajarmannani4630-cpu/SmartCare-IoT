@@ -1,0 +1,303 @@
+[
+    {
+        "id": "a4c6ebd110439b74",
+        "type": "tab",
+        "label": "SmartCare - Detection des anomalies",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b0b310711bb1efbb",
+        "type": "inject",
+        "z": "a4c6ebd110439b74",
+        "name": "Patient - Etat normal",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{   \"patient_id\": \"P001\",   \"temperature\": 37,   \"heart_rate\": 80 }",
+        "payloadType": "json",
+        "x": 150,
+        "y": 180,
+        "wires": [
+            [
+                "5e7ed034b504ae06"
+            ]
+        ]
+    },
+    {
+        "id": "5e7ed034b504ae06",
+        "type": "function",
+        "z": "a4c6ebd110439b74",
+        "name": "Detection des anomalies",
+        "func": "if (!msg.payload ||\n    typeof msg.payload.patient_id !== \"string\" ||\n    !Number.isFinite(msg.payload.temperature) ||\n    !Number.isFinite(msg.payload.heart_rate)) {\n\n    node.error(\"Donnees patient invalides\", msg);\n    return null;\n}\nlet patient = msg.payload;\nlet temperature = patient.temperature;\nlet heartRate = patient.heart_rate;\n\nlet alertes = [];\n\nif (temperature < 36 || temperature > 38) {\n    alertes.push(\"Temperature anormale\");\n}\n\nif (heartRate < 60 || heartRate > 100) {\n    alertes.push(\"Rythme cardiaque anormal\");\n}\n\nlet anomalie = alertes.length > 0;\n\nmsg.payload = {\n    patient_id: patient.patient_id,\n    temperature: temperature,\n    heart_rate: heartRate,\n    status: anomalie ? \"ALERTE\" : \"NORMAL\",\n    alertes: alertes,\n    led_verte: !anomalie,\n    led_rouge: anomalie,\n    buzzer: anomalie\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 440,
+        "wires": [
+            [
+                "bfec619015430b33",
+                "a4bad743b627506e",
+                "54ea1315c28bc85b",
+                "5c288cbd176b97ad"
+            ]
+        ]
+    },
+    {
+        "id": "bfec619015430b33",
+        "type": "debug",
+        "z": "a4c6ebd110439b74",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "0c4adc6d029c4376",
+        "type": "inject",
+        "z": "a4c6ebd110439b74",
+        "name": "Patient - Temperature anormale",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"patient_id\":\"P001\",\"temperature\":39,\"heart_rate\":80}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 260,
+        "wires": [
+            [
+                "5e7ed034b504ae06"
+            ]
+        ]
+    },
+    {
+        "id": "7f81e986f41e2d20",
+        "type": "inject",
+        "z": "a4c6ebd110439b74",
+        "name": "Patient - Rythme cardiaque anormal",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{   \"patient_id\": \"P001\",   \"temperature\": 37,   \"heart_rate\": 130 }",
+        "payloadType": "json",
+        "x": 180,
+        "y": 340,
+        "wires": [
+            [
+                "5e7ed034b504ae06"
+            ]
+        ]
+    },
+    {
+        "id": "71d684a7727764b5",
+        "type": "inject",
+        "z": "a4c6ebd110439b74",
+        "name": "Patient - Double anomalie",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{   \"patient_id\": \"P001\",   \"temperature\": 39,   \"heart_rate\": 130 }",
+        "payloadType": "json",
+        "x": 190,
+        "y": 420,
+        "wires": [
+            [
+                "5e7ed034b504ae06"
+            ]
+        ]
+    },
+    {
+        "id": "a2324e6760bd8765",
+        "type": "inject",
+        "z": "a4c6ebd110439b74",
+        "name": "Patient - Donnees invalides",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{   \"patient_id\": \"P001\",   \"temperature\": \"erreur\",   \"heart_rate\": 80 }",
+        "payloadType": "json",
+        "x": 170,
+        "y": 500,
+        "wires": [
+            [
+                "5e7ed034b504ae06"
+            ]
+        ]
+    },
+    {
+        "id": "eb8b25615705d518",
+        "type": "mqtt in",
+        "z": "a4c6ebd110439b74",
+        "name": "",
+        "topic": "",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 450,
+        "y": 440,
+        "wires": [
+            [
+                "5e7ed034b504ae06"
+            ]
+        ]
+    },
+    {
+        "id": "a4bad743b627506e",
+        "type": "mqtt out",
+        "z": "a4c6ebd110439b74",
+        "name": "",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "x": 1030,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "54ea1315c28bc85b",
+        "type": "function",
+        "z": "a4c6ebd110439b74",
+        "name": "Preparation des alertes",
+        "func": "let patient = msg.payload;\nlet anomalie = patient.status === \"ALERTE\";\n\nmsg.payload = {\n    patient_id: patient.patient_id,\n    temperature: patient.temperature,\n    heart_rate: patient.heart_rate,\n    status: patient.status,\n    alertes: patient.alertes,\n    message: anomalie\n        ? patient.alertes.join(\" | \")\n        : \"Etat du patient normal\",\n    niveau: anomalie ? \"danger\" : \"normal\",\n    couleur: anomalie ? \"rouge\" : \"vert\",\n    timestamp: new Date().toISOString()\n};\n\nmsg.topic = \"smartcare/alerts\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1030,
+        "y": 440,
+        "wires": [
+            [
+                "f75f0e9d12b64a2c"
+            ]
+        ]
+    },
+    {
+        "id": "f75f0e9d12b64a2c",
+        "type": "debug",
+        "z": "a4c6ebd110439b74",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1240,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "5c288cbd176b97ad",
+        "type": "function",
+        "z": "a4c6ebd110439b74",
+        "name": "Commandes des actionneurs",
+        "func": "let patient = msg.payload;\n\nmsg.payload = {\n    patient_id: patient.patient_id,\n    led_verte: patient.led_verte,\n    led_rouge: patient.led_rouge,\n    buzzer: patient.buzzer\n};\n\nmsg.topic = \"smartcare/actuators/command\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1080,
+        "y": 540,
+        "wires": [
+            [
+                "1e5903b28e2e64fc"
+            ]
+        ]
+    },
+    {
+        "id": "1e5903b28e2e64fc",
+        "type": "debug",
+        "z": "a4c6ebd110439b74",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1300,
+        "y": 540,
+        "wires": []
+    }
+]
