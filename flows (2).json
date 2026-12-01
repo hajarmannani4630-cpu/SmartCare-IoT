@@ -1,0 +1,218 @@
+[
+    {
+        "id": "20ea24ebf65e333f",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "e9cbdbf204652e20",
+        "type": "inject",
+        "z": "20ea24ebf65e333f",
+        "d": true,
+        "name": "Simulation SmartCare",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 240,
+        "wires": [
+            [
+                "d55f51cf3890f9a7"
+            ]
+        ]
+    },
+    {
+        "id": "d55f51cf3890f9a7",
+        "type": "function",
+        "z": "20ea24ebf65e333f",
+        "name": "Generation Mesures SmartCare",
+        "func": "msg.payload = {\n    temperature: Number((36 + Math.random() * 4).toFixed(1)),\n    heartRate: Math.floor(60 + Math.random() * 81),\n    spo2: Math.floor(85 + Math.random() * 15)\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 240,
+        "wires": [
+            [
+                "1247bfa7305873e5"
+            ]
+        ]
+    },
+    {
+        "id": "11add16d32a4bead",
+        "type": "debug",
+        "z": "20ea24ebf65e333f",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 960,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "1247bfa7305873e5",
+        "type": "function",
+        "z": "20ea24ebf65e333f",
+        "name": "Analyse SmartCare",
+        "func": "\nconst seuils = {\n    temperature: {\n        minCritique: 35,\n        minNormal: 36,\n        maxNormal: 37.5,\n        maxCritique: 38.5\n    },\n    heartRate: {\n        minCritique: 50,\n        minNormal: 60,\n        maxNormal: 100,\n        maxCritique: 120\n    },\n    spo2: {\n        minCritique: 92,\n        minNormal: 95,\n        maxNormal: 100\n    }\n};\n\nconst data = msg.payload;\nlet etat = \"NORMAL\";\nlet anomalies = [];\n\nfunction verifier(valeur, seuil, nom) {\n    if (valeur < seuil.minCritique ||\n        valeur > seuil.maxCritique) {\n        anomalies.push(nom + \" : CRITICAL\");\n        etat = \"CRITICAL\";\n    } else if (valeur < seuil.minNormal ||\n        valeur > seuil.maxNormal) {\n        anomalies.push(nom + \" : WARNING\");\n        if (etat !== \"CRITICAL\") {\n            etat = \"WARNING\";\n        }\n    }\n}\n\nif (!data ||\n    ![\"temperature\", \"heartRate\", \"spo2\"].every(\n        key => typeof data[key] === \"number\" &&\n            Number.isFinite(data[key])\n    )) {\n    node.error(\"Mesures manquantes ou invalides\", msg);\n    return null;\n}\n\nverifier(data.temperature, seuils.temperature, \"Température\");\nverifier(data.heartRate, seuils.heartRate, \"Fréquence cardiaque\");\nverifier(data.spo2, seuils.spo2, \"SpO2\");\n\nmsg.payload = {\n    ...data,\n    etat: etat,\n    anomalies: anomalies,\n    timestamp: new Date().toISOString()\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 240,
+        "wires": [
+            [
+                "11add16d32a4bead",
+                "1a4c20af5c43817b",
+                "67e7c93e2378d0d2"
+            ]
+        ]
+    },
+    {
+        "id": "8735e398937491a5",
+        "type": "influxdb out",
+        "z": "20ea24ebf65e333f",
+        "influxdb": "c371f3f91cfbde68",
+        "name": "Stockage SmartCare",
+        "measurement": "patient_mesures",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "SmartCare",
+        "bucket": "smartcare_data",
+        "x": 660,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "1a4c20af5c43817b",
+        "type": "function",
+        "z": "20ea24ebf65e333f",
+        "name": "Preparation InfluxDB",
+        "func": "\nconst data = msg.payload;\n\nconst fields = {\n    temperature: data.temperature,\n    heartRate: data.heartRate ?? data.heart_rate,\n    etat: data.etat ?? data.status,\n    anomalies: JSON.stringify(\n        data.anomalies ?? data.alertes ?? []\n    )\n};\n\n// Ajouter la SpO2 uniquement si elle existe\nif (Number.isFinite(data.spo2)) {\n    fields.spo2 = data.spo2;\n}\n\n// Verification des mesures\nif (!Number.isFinite(fields.temperature) ||\n    !Number.isFinite(fields.heartRate) ||\n    typeof fields.etat !== \"string\") {\n    node.error(\"Donnees patient invalides\", msg);\n    return null;\n}\n\nmsg.payload = [\n    fields,\n    {\n        patient_id: data.patient_id || \"P001\"\n    }\n];\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 400,
+        "wires": [
+            [
+                "8735e398937491a5"
+            ]
+        ]
+    },
+    {
+        "id": "67e7c93e2378d0d2",
+        "type": "switch",
+        "z": "20ea24ebf65e333f",
+        "name": "Detection Alertes SmartCare",
+        "property": "payload.etat",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "neq",
+                "v": "NORMAL",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 580,
+        "y": 100,
+        "wires": [
+            [
+                "78767dc02ed2d9f1"
+            ]
+        ]
+    },
+    {
+        "id": "78767dc02ed2d9f1",
+        "type": "debug",
+        "z": "20ea24ebf65e333f",
+        "name": "Alerte SmartCare",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 870,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "e6b36d5e6e073ee5",
+        "type": "link in",
+        "z": "20ea24ebf65e333f",
+        "name": "Reception vers InfluxDB",
+        "links": [
+            "be90b3c3fdf05c80"
+        ],
+        "x": 795,
+        "y": 340,
+        "wires": [
+            [
+                "1a4c20af5c43817b"
+            ]
+        ]
+    },
+    {
+        "id": "c371f3f91cfbde68",
+        "type": "influxdb",
+        "hostname": "127.0.0.1",
+        "port": 8086,
+        "protocol": "http",
+        "database": "database",
+        "name": "Stockage SmartCare",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://127.0.0.1:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    },
+    {
+        "id": "16eb673d0f6cb44b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-influxdb": "0.7.0"
+        }
+    }
+]
