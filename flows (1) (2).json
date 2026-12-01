@@ -1,0 +1,134 @@
+[
+    {
+        "id": "tab_smartcare",
+        "type": "tab",
+        "label": "SmartCare MQTT",
+        "disabled": false,
+        "info": "Reception des mesures fictives publiees par l'ESP32 Wokwi."
+    },
+    {
+        "id": "mqtt_in_smartcare",
+        "type": "mqtt in",
+        "z": "tab_smartcare",
+        "name": "Mesures SmartCare",
+        "topic": "smartcare/patient1",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_hivemq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 120,
+        "wires": [
+            [
+                "json_smartcare"
+            ]
+        ]
+    },
+    {
+        "id": "json_smartcare",
+        "type": "json",
+        "z": "tab_smartcare",
+        "name": "Convertir JSON",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 410,
+        "y": 120,
+        "wires": [
+            [
+                "debug_smartcare"
+            ]
+        ]
+    },
+    {
+        "id": "debug_smartcare",
+        "type": "debug",
+        "z": "tab_smartcare",
+        "name": "Donnees recues",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 630,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "facd3a1702dd2e55",
+        "type": "mqtt out",
+        "z": "tab_smartcare",
+        "name": "",
+        "topic": "smartcare/actuators/command",
+        "qos": "",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_hivemq",
+        "x": 510,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "9670bec6a43034d3",
+        "type": "inject",
+        "z": "tab_smartcare",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{   \"patient_id\": \"P001\",   \"led_verte\": false,   \"led_rouge\": true,   \"buzzer\": true }",
+        "payloadType": "json",
+        "x": 850,
+        "y": 300,
+        "wires": [
+            [
+                "facd3a1702dd2e55"
+            ]
+        ]
+    },
+    {
+        "id": "broker_hivemq",
+        "type": "mqtt-broker",
+        "name": "Mosquitto SmartCare",
+        "broker": "test.mosquitto.org",
+        "port": "1883",
+        "clientid": "node-red-smartcare-demo",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    }
+]

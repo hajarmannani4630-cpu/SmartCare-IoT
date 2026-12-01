@@ -1,0 +1,587 @@
+[
+    {
+        "id": "7efe1f6d70429366",
+        "type": "tab",
+        "label": "SmartCare - Application Dashboard",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9f3dd8c67579e419",
+        "type": "ui-gauge",
+        "z": "7efe1f6d70429366",
+        "name": "Temperature corporelle",
+        "group": "6066afd36a3a548b",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Température corporelle",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "thermometer",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "30",
+                "color": "#e01f1f",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "36",
+                "color": "#11ff00",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "38.01",
+                "color": "#e91616",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "30",
+        "max": "44",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 930,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "847b8ab56d052964",
+        "type": "ui-gauge",
+        "z": "7efe1f6d70429366",
+        "name": "Rythme cardiaque",
+        "group": "6066afd36a3a548b",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Rythme cardiaque",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "BPM",
+        "icon": "heart-pulse",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "40",
+                "color": "#ff0000",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "60",
+                "color": "#22ed07",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "101",
+                "color": "#fc0303",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "40",
+        "max": "180",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1070,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8728c40162b588a6",
+        "type": "ui-text",
+        "z": "7efe1f6d70429366",
+        "group": "6066afd36a3a548b",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Etat du patient",
+        "label": "État du patient",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 840,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "2f82b4fe902cfbbf",
+        "type": "ui-chart",
+        "z": "7efe1f6d70429366",
+        "group": "6066afd36a3a548b",
+        "name": "Evolution temperature",
+        "label": "Évolution de la température (°C)",
+        "order": 5,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Temps",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Température (°C)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "30",
+        "ymax": "44",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 940,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c506386e17a60770",
+        "type": "ui-chart",
+        "z": "7efe1f6d70429366",
+        "group": "6066afd36a3a548b",
+        "name": "Evolution rythme cardiaque",
+        "label": "Évolution du rythme cardiaque (BPM)",
+        "order": 6,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Temps",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Rythme cardiaque (BPM)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "40",
+        "ymax": "180",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1100,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "554b0eab8ce8f735",
+        "type": "ui-button",
+        "z": "7efe1f6d70429366",
+        "group": "6066afd36a3a548b",
+        "name": "Acquittement alerte",
+        "label": "Acquitter l'alerte",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "ALERTE_ACQUITTEE",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 350,
+        "y": 700,
+        "wires": [
+            [
+                "05db291ce77f31e4"
+            ]
+        ]
+    },
+    {
+        "id": "05db291ce77f31e4",
+        "type": "ui-notification",
+        "z": "7efe1f6d70429366",
+        "ui": "bd28d008196e225b",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Fermer",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "Confirmation acquittement",
+        "x": 650,
+        "y": 700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "425d873943cdbba8",
+        "type": "function",
+        "z": "7efe1f6d70429366",
+        "name": "Distribution des donnees patient",
+        "func": "let data = msg.payload;\n\nlet status = data.status;\n\nif (typeof data.alert === \"boolean\") {\n    status = data.alert ? \"ALERTE\" : \"NORMAL\";\n}\n\nreturn [\n    { payload: data.temperature, topic: \"Temperature\" },\n    { payload: data.heart_rate, topic: \"Rythme cardiaque\" },\n    { payload: status }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 400,
+        "wires": [
+            [
+                "9f3dd8c67579e419",
+                "2f82b4fe902cfbbf"
+            ],
+            [
+                "847b8ab56d052964",
+                "c506386e17a60770"
+            ],
+            [
+                "8728c40162b588a6"
+            ]
+        ]
+    },
+    {
+        "id": "a28a53a53afe1e20",
+        "type": "inject",
+        "z": "7efe1f6d70429366",
+        "name": "Test Patient Normal",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"patient_id\":\"P001\",\"temperature\":37,\"heart_rate\":80,\"status\":\"NORMAL\"}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 380,
+        "wires": [
+            [
+                "425d873943cdbba8"
+            ]
+        ]
+    },
+    {
+        "id": "1e0f0ea28e975275",
+        "type": "inject",
+        "z": "7efe1f6d70429366",
+        "name": "Test Patient Alerte",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"patient_id\":\"P001\",\"temperature\":39,\"heart_rate\":130,\"status\":\"ALERTE\"}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 440,
+        "wires": [
+            [
+                "425d873943cdbba8"
+            ]
+        ]
+    },
+    {
+        "id": "4817270921fdc2f6",
+        "type": "mqtt in",
+        "z": "7efe1f6d70429366",
+        "name": "Réception des données patient",
+        "topic": "smartcare/patient1",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "81d5531e75a68d57",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 520,
+        "wires": [
+            [
+                "7b34482ea1a86d7b",
+                "425d873943cdbba8"
+            ]
+        ]
+    },
+    {
+        "id": "7b34482ea1a86d7b",
+        "type": "debug",
+        "z": "7efe1f6d70429366",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 440,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "6066afd36a3a548b",
+        "type": "ui-group",
+        "name": "Surveillance du patient",
+        "page": "781e5cab743c061c",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "bd28d008196e225b",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "81d5531e75a68d57",
+        "type": "mqtt-broker",
+        "name": "SmartCare - Mosquitto",
+        "broker": "test.mosquitto.org",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "781e5cab743c061c",
+        "type": "ui-page",
+        "name": "SmartCare",
+        "ui": "bd28d008196e225b",
+        "path": "/smartcare",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "81de12e0e9ba194b",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "81de12e0e9ba194b",
+        "type": "ui-theme",
+        "name": "SmartCare Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "774034367bf0f1b3",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]
